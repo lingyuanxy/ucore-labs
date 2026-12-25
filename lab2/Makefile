@@ -1,4 +1,4 @@
-# Local integration entry. The partner's code/Makefile stays unchanged.
+# Local integration entry. Override tool paths in Makefile.local.
 GCCPREFIX ?= riscv64-unknown-elf-
 GDB ?= $(GCCPREFIX)gdb
 QEMU ?= qemu-system-riscv64

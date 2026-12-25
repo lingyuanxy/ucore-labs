@@ -17,23 +17,40 @@ EDITABLE_DOCUMENTS = frozenset({
 DOCUMENT_RELOCATIONS = {"report/report.md": "实验报告.md"}
 
 
+# Keep the historical manifest intact. Only the following five configurations
+# have new, fixed hashes. Kernel sources and tests still use the original hashes.
+PORTABLE_CONFIG_SHA256 = {
+    ".vscode/c_cpp_properties.json": "146db585b2541cc80c7eb4527df3cebdc07d7b3d058e10e042b6b0e9ce5163fd",
+    ".vscode/launch.json": "902495c6bb0c14b13f06d319443af6e554144184720abac6663ecd47a4e4776c",
+    ".vscode/settings.json": "57b14925024ea63ee56d3a25875c38e04f7b24cd057b8a9a9f8065157b05f4e6",
+    ".vscode/tasks.json": "a2f884373e1f8a70738a4cd38a85c2520b6f938f40650915097109ace455a026",
+    "code/Makefile": "7e08d809582b5600eef924d4eb5d2f405b8cfd168a40804b32961aea6871e89f",
+}
+
+
 def preservation():
     record = json.loads((EVIDENCE / "partner-source-manifest.json").read_text())
     for target in DOCUMENT_RELOCATIONS.values():
         if not (ROOT / target).is_file():
             raise RuntimeError(f"Missing formal report: {target}")
-    # The original manifest remains intact. Only documentation may be condensed;
-    # allocator sources, course tests, drivers and five original prompts are frozen.
     protected = 0
+    configs = set()
     for item in record["files"]:
-        if item["source_path"] in EDITABLE_DOCUMENTS:
+        name = item["source_path"]
+        if name in EDITABLE_DOCUMENTS:
             continue
-        path = ROOT / item["source_path"]
-        actual = hashlib.sha256(path.read_bytes()).hexdigest()
-        if actual != item["sha256"]:
-            raise RuntimeError(f"Partner file changed: {item['source_path']}")
+        expected = item["sha256"]
+        if name in PORTABLE_CONFIG_SHA256:
+            expected = PORTABLE_CONFIG_SHA256[name]
+            configs.add(name)
+        actual = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+        if actual != expected:
+            raise RuntimeError(f"Protected file changed: {name}")
         protected += 1
-    print(f"PASS preservation: {protected} protected files (all 43 code files and original test drivers); "
+    if configs != PORTABLE_CONFIG_SHA256.keys():
+        raise RuntimeError("Portable configuration missing from the partner manifest")
+    print(f"PASS preservation: {protected} protected files "
+          f"({protected - len(configs)} original, {len(configs)} portable configurations); "
           f"{len(EDITABLE_DOCUMENTS)} original documents may be updated or moved; source {record['source_commit']}", flush=True)
 
 
@@ -142,7 +159,8 @@ def main():
     preservation()
     result.update({"kernel_boot_ram_mib": [64, 128, 256],
                    "independent_backends": ["buddy", "best_fit", "default"],
-                   "partner_code_unchanged": True,
+                   "partner_kernel_and_tests_unchanged": True,
+                   "portable_configurations": sorted(PORTABLE_CONFIG_SHA256),
                    "editable_noncode_documents": sorted(
                        DOCUMENT_RELOCATIONS.get(name, name) for name in EDITABLE_DOCUMENTS)})
     (EVIDENCE / "summary.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")

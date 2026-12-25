@@ -2,7 +2,7 @@
   "configurations": [
     {
       "name": "uCore lab2 (RISC-V 64)",
-      "compilerPath": "/home/viewfinder/toolchains/os-freedom-tools/bin/riscv64-unknown-elf-gcc",
+      "compilerPath": "riscv64-unknown-elf-gcc",
       "compilerArgs": [
         "${default}"
       ],

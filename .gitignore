@@ -1,6 +1,27 @@
+# Local scratch space, editor indexes and downloaded file metadata
+/tmp/
+/output/
+GPATH
+GRTAGS
+GTAGS
+cscope.*
+tags
+*:Zone.Identifier
+*.swp
+*~
+
+# Only the shared toolchain templates belong in Git.
+Makefile.local
+Makefile.local.*
+!Makefile.local.example
+
+# Kernel and user program build products
 lab*/bin/
 lab*/obj/
-lab*/Makefile.local
+lab*/build/
+*.o
+*.elf
+*.img
 lab*/.gdb.in
 lab*/.qemu.out
 *.log
@@ -15,7 +36,6 @@ lab*/code/bin/
 lab*/code/obj/
 lab2/code/.gdb.in
 lab2/code/.qemu.out
-lab2/build/
 **/__pycache__/
 # Keep the partner's already tracked original evidence; future logs here are evidence too.
 !lab2/report/evidence/*.log

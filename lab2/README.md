@@ -18,7 +18,7 @@ make qemu
 
 QEMU 退出：Ctrl+A，松开后按小写 x。也可在根目录使用 `make -C lab2 qemu`。
 
-工具路径由个人 `Makefile.local` 提供；其他电脑首次配置可参考 `Makefile.local.example`。VS Code 打开整个仓库并连接 WSL，使用根目录的调试配置。
+本机工具路径可写入 `Makefile.local`，示例见 [Makefile.local.example](Makefile.local.example)。用 VS Code 单独打开 `lab2/` 时，构建、启动和调试任务通过本目录的 Makefile 读取本机设置。编辑器使用 PATH 中的 `riscv64-unknown-elf-gcc` 和 `gdb-multiarch`。打开整个仓库时可使用根目录的调试配置。
 
 ## 验证与调试
 
@@ -36,8 +36,12 @@ QEMU 退出：Ctrl+A，松开后按小写 x。也可在根目录使用 `make -C 
 
 手动调试时，两个 WSL 终端分别执行 `make debug`、`make gdb`。
 
+## 文件校验
+
+`make check-preservation` 逐项检查 72 个文件。其中 67 个沿用[原始清单](validation/2026-10-25/partner-source-manifest.json)的 SHA-256，4 个 VS Code 配置和 `code/Makefile` 使用[校验脚本](support/verify_partner.py)中固定的通用配置摘要。修改个人路径请使用 Git 忽略的 `Makefile.local`。历史调试记录和验证附件保留采集时的路径。
+
 ## 当前状态
 
-源码位于 `code/`，与搭档 `lab2` 分支 `1444f66` 的 43 个文件完全一致，默认 Buddy。报告及运行入口更新在 `main`，分工已填写，两人均使用 Codex / GPT-6.1。
+默认使用 Buddy。以搭档 `lab2` 分支 `1444f66` 为基线，`code/` 中 42 个文件保持原样，`code/Makefile` 仅将 QEMU 默认路径改为从 PATH 查找。报告及运行入口更新在 `main`，分工已填写，两人均使用 Codex / GPT-6.1。
 
 已知边界：Best Fit 阶段切换未保存独立记录，当前默认 Buddy、独立 Best Fit 验证通过；原课程 First Fit 存在两处尾插缺陷，保留原码；报告格式采用实验一同款模板。详情集中在实验报告第五节。`audit-allocators` 零退出表示预期缺陷复现成功，不能解释为实现没有缺陷。

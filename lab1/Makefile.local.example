@@ -1,9 +1,7 @@
-# Choose the named example for your computer and copy it to Makefile.local:
-# Li Mengde: Makefile.local.limengde.example
-# Zhu Zhongming: Makefile.local.zhuzhongming.example
-# Makefile.local is ignored by Git. Command-line assignments take precedence.
-# Generic configuration for other computers:
+# Copy this file to lab1/Makefile.local and adjust only local settings.
+# Use tools on PATH or set absolute paths in the untracked copy.
 QEMU := /opt/qemu-4.1.1/bin/qemu-system-riscv64
-# GCCPREFIX := /your/toolchain/bin/riscv64-unknown-elf-
-# GDB := /your/toolchain/bin/riscv64-unknown-elf-gdb
+# GCCPREFIX := riscv64-unknown-elf-
+# GDB := gdb-multiarch
+# loader uses the raw image at 0x80200000. Use elf for -kernel bin/kernel.
 QEMU_LOAD := loader

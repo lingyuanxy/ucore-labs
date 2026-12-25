@@ -7,11 +7,7 @@
     }
   },
   "terminal.integrated.defaultProfile.linux": "bash",
-  "terminal.integrated.env.linux": {
-    "RISCV": "/home/viewfinder/toolchains/os-freedom-tools",
-    "PATH": "/home/viewfinder/toolchains/os-freedom-tools/bin:${env:PATH}"
-  },
-  "C_Cpp.default.compilerPath": "/home/viewfinder/toolchains/os-freedom-tools/bin/riscv64-unknown-elf-gcc",
+  "C_Cpp.default.compilerPath": "riscv64-unknown-elf-gcc",
   "C_Cpp.default.cStandard": "gnu99",
   "C_Cpp.default.includePath": [
     "${workspaceFolder}/code/libs",
@@ -21,9 +17,9 @@
     "${workspaceFolder}/code/kern/libs",
     "${workspaceFolder}/code/kern/init"
   ],
-  "C_Cpp_Runner.cCompilerPath": "/home/viewfinder/toolchains/os-freedom-tools/bin/riscv64-unknown-elf-gcc",
-  "C_Cpp_Runner.cppCompilerPath": "/home/viewfinder/toolchains/os-freedom-tools/bin/riscv64-unknown-elf-g++",
-  "C_Cpp_Runner.debuggerPath": "/home/viewfinder/toolchains/os-freedom-tools/bin/riscv64-unknown-elf-gdb",
+  "C_Cpp_Runner.cCompilerPath": "riscv64-unknown-elf-gcc",
+  "C_Cpp_Runner.cppCompilerPath": "riscv64-unknown-elf-g++",
+  "C_Cpp_Runner.debuggerPath": "gdb-multiarch",
   "C_Cpp_Runner.cStandard": "gnu99",
   "C_Cpp_Runner.cppStandard": "",
   "C_Cpp_Runner.msvcBatchPath": "",

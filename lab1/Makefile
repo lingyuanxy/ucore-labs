@@ -5,7 +5,7 @@ SLASH	:= /
 
 V       := @
 
-# Per-computer settings; ignored by Git. See Makefile.local.*.example.
+# Per-computer settings; ignored by Git. See Makefile.local.example.
 -include Makefile.local
 
 GCCPREFIX ?= riscv64-unknown-elf-

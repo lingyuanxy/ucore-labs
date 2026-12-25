@@ -38,7 +38,7 @@ Lab2 原目录未修改。文档、旧评分脚本和个人工具链配置没有
 构建和验证在仓库根目录的 WSL 终端执行，工具路径按本机安装位置调整：
 
 ```bash
-export PATH="/home/lingyuan/riscv-elf-toolchains/bin:/opt/qemu-4.1.1/bin:$PATH"
+export PATH="$HOME/riscv-elf-toolchains/bin:/opt/qemu-4.1.1/bin:$PATH"
 make -C lab3
 make -C lab3 qemu
 make -C lab3 grade

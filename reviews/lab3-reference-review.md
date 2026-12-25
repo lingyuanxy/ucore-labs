@@ -89,7 +89,7 @@
 ## 4. 验证记录与边界
 
 - 环境：现有 WSL Ubuntu，RISC-V GCC 15.1.0。
-- 在旧参考目录的本地备份中执行 `make -k -j2 GCCPREFIX=/home/lingyuan/riscv-elf-toolchains/bin/riscv64-unknown-elf-`，构建失败，确认前述两个编译阻塞。
+- 在旧参考目录的本地备份中执行 `make -k -j2 GCCPREFIX=$HOME/riscv-elf-toolchains/bin/riscv64-unknown-elf-`，构建失败，确认前述两个编译阻塞。
 - 构建日志保存在本地 `tmp/lab3-reference-build.log`，未作为课程源码提交。
 - 单独汇编今年的 `test_lab3_context.S` 并反汇编，确认断点是 2 字节编码 `9002`。
 - 未修补旧版本来运行完整 QEMU 评分，未声称其通过今年测试，也未对附带 Buddy、SLUB 算法做完整正确性审计。
